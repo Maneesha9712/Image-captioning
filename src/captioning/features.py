@@ -3,17 +3,19 @@
 import argparse
 import time
 from pathlib import Path
-
 import numpy as np
 import tensorflow as tf
 
 from captioning.clean import load_config
 from captioning.pipeline import make_image_dataset
 
-ENCODERS = {                                                  # all with ImageNet weights
-    "resnet50": tf.keras.applications.ResNet50,
-    "vgg16": tf.keras.applications.VGG16,
-    "mobilenet_v3": tf.keras.applications.MobileNetV3Large,
+    ENCODERS = {                                                  # all with ImageNet weights
+        "resnet50": tf.keras.applications.ResNet50,
+        "vgg16": tf.keras.applications.VGG16,
+        "mobilenet_v3": tf.keras.applications.MobileNetV3Large,
+        # ablation: the same network with random weights (no pretraining)
+        "mobilenet_v3_random": lambda **kw: tf.keras.applications.MobileNetV3Large(
+        **{**kw, "weights": None}),                                                 # all with ImageNet weight                                                 # all with ImageNet weights
 }
 
 
@@ -64,6 +66,7 @@ def main():
     args = parser.parse_args()
 
     cfg = load_config(args.config)
+    tf.keras.utils.set_random_seed(42)      # fixes the random weights of the ablation encoder
     model = build_encoder(args.encoder, cfg["image_size"])
     print(f"{args.encoder}: {model.count_params():,} parameters (frozen), "
           f"output grid {model.output_shape[1:]}")

@@ -158,16 +158,18 @@ def run(args):
     for name, caption in list(zip(val_names, beam_caps))[:5]:
         print(f"  {name}: {caption}")
 
-    Path("results").mkdir(exist_ok=True)
-    curves.to_csv(f"results/history_{args.name}.csv", index=False)
-    pd.DataFrame({"image": val_names, "caption": beam_caps}).to_csv(
-        f"results/predictions_{args.name}.csv", index=False)
+        if not args.quick:                     # quick tests save nothing
+        Path("results").mkdir(exist_ok=True)
+        curves.to_csv(f"results/history_{args.name}.csv", index=False)
+        pd.DataFrame({"image": val_names, "caption": beam_caps}).to_csv(
+            f"results/predictions_{args.name}.csv", index=False)
     return scores, model.count_params()
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--encoder", choices=["resnet50", "vgg16", "mobilenet_v3"],
+    parser.add_argument("--encoder", choices=["resnet50", "vgg16", "mobilenet_v3",
+                                              "mobilenet_v3_random"],
                         default="resnet50")
     parser.add_argument("--units", type=int, default=512)
     parser.add_argument("--dropout", type=float, default=0.3)
