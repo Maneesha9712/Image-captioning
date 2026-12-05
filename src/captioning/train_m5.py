@@ -1,3 +1,4 @@
+
 """Train and evaluate one M5 captioner on cached pretrained features (M5 Sections 3-5).
 
 Every run, including failed ones, adds a row to results/results.csv with its
@@ -6,6 +7,7 @@ Run (examples):
   python -m captioning.train_m5 --encoder resnet50 --units 512 --seed 42
   python -m captioning.train_m5 --encoder mobilenet_v3 --units 256
   python -m captioning.train_m5 --encoder resnet50 --no-attention      (ablation)
+  python -m captioning.train_m5 --encoder mobilenet_v3_random          (ablation)
   python -m captioning.train_m5 --encoder resnet50 --flip              (augmentation)
   python -m captioning.train_m5 --quick                                (local test)
 """
@@ -158,7 +160,7 @@ def run(args):
     for name, caption in list(zip(val_names, beam_caps))[:5]:
         print(f"  {name}: {caption}")
 
-        if not args.quick:                     # quick tests save nothing
+    if not args.quick:                     # quick tests save nothing
         Path("results").mkdir(exist_ok=True)
         curves.to_csv(f"results/history_{args.name}.csv", index=False)
         pd.DataFrame({"image": val_names, "caption": beam_caps}).to_csv(

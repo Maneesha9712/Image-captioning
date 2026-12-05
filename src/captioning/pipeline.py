@@ -16,9 +16,10 @@ PREPROCESS = {
     "resnet50": tf.keras.applications.resnet50.preprocess_input,
     "vgg16": tf.keras.applications.vgg16.preprocess_input,
     "mobilenet_v3": lambda x: x,   # Keras MobileNetV3 rescales inside the model
-    "raw": lambda x: x            # models trained from scratch rescale themselves
     "mobilenet_v3_random": lambda x: x,
+    "raw": lambda x: x,            # models trained from scratch rescale themselves
 }
+
 
 
 def load_vocab(cfg):

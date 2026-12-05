@@ -1,21 +1,33 @@
-"""Extract and cache pretrained encoder features (M5 Section 3)."""
+"""Extract and cache pretrained encoder features (M5 Section 3).
 
+The encoders are frozen (ImageNet weights, not retrained), so each photo's
+features never change: they are computed once per split and reused by every run.
+Run:
+  python -m captioning.features --encoder resnet50
+  python -m captioning.features --encoder vgg16
+  python -m captioning.features --encoder mobilenet_v3
+  python -m captioning.features --encoder mobilenet_v3_random   (ablation: no pretraining)
+  python -m captioning.features --encoder resnet50 --resize pad
+  python -m captioning.features --encoder resnet50 --flip       (mirrored training photos)
+  python -m captioning.features --encoder resnet50 --limit 32   (quick test)
+"""
 import argparse
 import time
 from pathlib import Path
+
 import numpy as np
 import tensorflow as tf
 
 from captioning.clean import load_config
 from captioning.pipeline import make_image_dataset
 
-    ENCODERS = {                                                  # all with ImageNet weights
-        "resnet50": tf.keras.applications.ResNet50,
-        "vgg16": tf.keras.applications.VGG16,
-        "mobilenet_v3": tf.keras.applications.MobileNetV3Large,
-        # ablation: the same network with random weights (no pretraining)
-        "mobilenet_v3_random": lambda **kw: tf.keras.applications.MobileNetV3Large(
-        **{**kw, "weights": None}),                                                 # all with ImageNet weight                                                 # all with ImageNet weights
+ENCODERS = {                                                  # all with ImageNet weights
+    "resnet50": tf.keras.applications.ResNet50,
+    "vgg16": tf.keras.applications.VGG16,
+    "mobilenet_v3": tf.keras.applications.MobileNetV3Large,
+    # ablation: the same network with random weights (no pretraining)
+    "mobilenet_v3_random": lambda **kw: tf.keras.applications.MobileNetV3Large(
+        **{**kw, "weights": None}),
 }
 
 
