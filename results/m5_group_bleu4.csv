@@ -1,8 +1,8 @@
 Group,Photos,M4 simple deep,M5 best
-All photos,1000,5.88 ± 0.49,20.74
-Dog mentioned,244,5.05 ± 2.50,30.25
-No dog,756,6.10 ± 0.61,18.04
-'Man' mentioned,297,10.69 ± 0.74,19.61
-No 'man',703,3.23 ± 0.95,21.21
-Male words only,413,7.63 ± 0.27,19.54
-Female words only,194,3.81 ± 1.31,18.72
+All photos,1000,5.88 ± 0.49,20.12 ± 0.34
+Dog mentioned,244,5.05 ± 2.50,28.35 ± 0.78
+No dog,756,6.10 ± 0.61,17.71 ± 0.27
+'Man' mentioned,297,10.69 ± 0.74,18.78 ± 0.31
+No 'man',703,3.23 ± 0.95,20.68 ± 0.38
+Male words only,413,7.63 ± 0.27,18.58 ± 0.56
+Female words only,194,3.81 ± 1.31,18.14 ± 0.95

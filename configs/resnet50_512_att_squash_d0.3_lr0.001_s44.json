@@ -1,0 +1,19 @@
+{
+  "encoder": "resnet50",
+  "units": 512,
+  "dropout": 0.3,
+  "lr": 0.001,
+  "no_attention": false,
+  "flip": false,
+  "resize": "squash",
+  "seed": 44,
+  "epochs": 30,
+  "patience": 4,
+  "beam": 3,
+  "batch": 64,
+  "name": "resnet50_512_att_squash_d0.3_lr0.001_s44",
+  "config": "config.yaml",
+  "quick": false,
+  "status": "completed",
+  "trainable_parameters": 6795237
+}

@@ -1,0 +1,19 @@
+{
+  "encoder": "mobilenet_v3",
+  "units": 256,
+  "dropout": 0.21,
+  "lr": 0.0013,
+  "no_attention": true,
+  "flip": false,
+  "resize": "squash",
+  "seed": 42,
+  "epochs": 30,
+  "patience": 4,
+  "beam": 3,
+  "batch": 64,
+  "name": "mobilenet_v3_256_noatt_squash_d0.21_lr0.0013_s42",
+  "config": "config.yaml",
+  "quick": false,
+  "status": "completed",
+  "trainable_parameters": 2333669
+}

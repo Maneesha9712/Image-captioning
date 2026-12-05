@@ -1,0 +1,9 @@
+{
+  "model": "seed average",
+  "runs": [
+    "mobilenet_v3_256_att_squash_d0.21_lr0.0013_s42",
+    "mobilenet_v3_256_att_squash_d0.21_lr0.0013_s43",
+    "mobilenet_v3_256_att_squash_d0.21_lr0.0013_s44"
+  ],
+  "beam": 3
+}
