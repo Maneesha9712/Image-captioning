@@ -103,3 +103,29 @@ tests/test_split.py   fails if any image appears in more than one set
 
 Parts of the code and documentation were drafted with Claude Opus 5.5 (Anthropic), with TA approval.
 Affected files are marked "AI-assisted" in their docstrings. Details are in the report's disclosure note.
+## Milestone 5: pretrained encoders, attention and tuning
+
+### Pretrained weights
+The encoders are Keras Applications models with **ImageNet** weights, downloaded automatically by the code
+the first time they are used (they are not committed): **ResNet50**, **VGG16** and **MobileNetV3Large**
+(TensorFlow 2.20). They are frozen: their features are computed once and reused.
+
+### Reproducing M5 (run from the repository folder; on Kaggle prefix with `PYTHONPATH=src`)
+
+| Step | Command |
+|---|---|
+| Features (once) | `python -m captioning.features --encoder mobilenet_v3` (also `--flip`, `--resize pad`, `--encoder resnet50`, `--encoder mobilenet_v3_random`) |
+| **Best model** (version C) | `python -m captioning.train_m5 --encoder mobilenet_v3 --units 256 --lr [LR] --dropout [DROPOUT] --seed 42` (repeat with `--seed 43`, `--seed 44`) |
+| Ablation: without pretraining | same command with `--encoder mobilenet_v3_random` |
+| Ablation: without attention | same command with `--no-attention` |
+| Ablation: greedy instead of beam search | reported in every run as `greedy_bleu4` |
+| Augmentation / squash vs pad | same command with `--flip` / `--resize pad` |
+| Version A (ResNet-50) | `python -m captioning.train_m5 --encoder resnet50 --units 512 --seed 42` |
+| Model averaging | `python -m captioning.m5_extras average --encoder mobilenet_v3 --runs RUN_S42 RUN_S43 RUN_S44` |
+| Blank-image test | `python -m captioning.m5_extras blank --encoder mobilenet_v3 --run RUN_S42 --m4-run simple_deep_squash_d0.3_s42` |
+| CPU time and size | `python -m captioning.m5_extras cpu --encoder mobilenet_v3 --run RUN_S42` |
+| Error analysis and figures | `notebooks/05_tuning_and_ablation.ipynb` |
+
+Every run, including failed ones, adds a row to `results/results.csv` with its settings, seed,
+validation metrics and GPU hours; its settings are also saved in `configs/`.
+Checkpoints and TensorBoard logs are kept out of Git and stored in the Kaggle notebook output.
