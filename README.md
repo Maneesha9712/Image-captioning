@@ -129,3 +129,33 @@ the first time they are used (they are not committed): **ResNet50**, **VGG16** a
 Every run, including failed ones, adds a row to `results/results.csv` with its settings, seed,
 validation metrics and GPU hours; its settings are also saved in `configs/`.
 Checkpoints and TensorBoard logs are kept out of Git and stored in the Kaggle notebook output.
+
+## Milestone 6: final model and test evaluation
+
+### Final model (frozen)
+Version C: frozen MobileNetV3Large (ImageNet) + attention LSTM-256, learning rate 0.0013,
+dropout 0.21, beam search width 3, chosen on the validation set at M5. Settings are in
+`config.yaml` under `final_model`.
+
+### Where the saved models are
+The trained weights are kept out of GitHub, in the Hugging Face model repository
+**https://huggingface.co/Maneesha9712/flickr8k-captioner**:
+- `final_c_seed42.keras`, `final_c_seed43.keras`, `final_c_seed44.keras`: the three seeds of the final model
+- `vocab.json`: the vocabulary built from training captions
+
+The app uses **seed 44**, the median validation BLEU-4 of the three seeds (42: 20.47, 44: 20.11, 43: 19.79).
+The M4 simple deep checkpoints (seeds 42-44), used only for the test comparison, are stored
+in the Kaggle notebook output.
+
+To run locally, download the three `.keras` files into
+`checkpoints/mobilenet_v3_256_att_squash_d0.21_lr0.0013_s<seed>/best.keras`.
+
+### Commands
+| Step | Command |
+|---|---|
+| Caption one photo | `python -m captioning.predict path/to/photo.jpg` |
+| Choose the "unsure" threshold (validation) | `python -m captioning.calibrate` |
+| Evaluate every model on validation | `python -m captioning.final_eval --split val` |
+| Evaluate every model on test (only after the `m6-frozen` tag) | `python -m captioning.final_eval --split test` |
+
+The test split is locked in the code until the `m6-frozen` tag exists.
