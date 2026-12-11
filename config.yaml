@@ -21,4 +21,4 @@ final_model:                        # frozen at M6: version C, chosen on validat
   encoder: mobilenet_v3
   resize: squash
   beam: 3
-  uncertain_below: null             # set later from the validation set
+  uncertain_below: 0.37             # set later from the validation set
