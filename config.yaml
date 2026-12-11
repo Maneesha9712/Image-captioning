@@ -14,3 +14,11 @@ batch_size: 64
 vocab:
   min_word_count: 5
   max_caption_length: 22   # decide from EDA
+
+  
+final_model:                        # frozen at M6: version C, chosen on validation at M5
+  checkpoint: checkpoints/mobilenet_v3_256_att_squash_d0.21_lr0.0013_s44/best.keras
+  encoder: mobilenet_v3
+  resize: squash
+  beam: 3
+  uncertain_below: null             # set later from the validation set

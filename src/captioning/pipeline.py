@@ -41,15 +41,21 @@ def encode_split(df, vocab, max_len):
     return names, np.stack(captions)                   # (images, 5, seq_len)
 
 
-def load_image(path, image_size, resize_mode="squash"):
-    """Read a JPEG and make it image_size x image_size (kept as uint8).
-    squash: stretch to a square. pad: keep the shape, add black borders."""
-    image = tf.io.decode_jpeg(tf.io.read_file(path), channels=3)
+def resize_image(image, image_size, resize_mode="squash"):
+    """Make a decoded photo image_size x image_size (kept as uint8).
+    squash: stretch to a square. pad: keep the shape, add black borders.
+    Shared by training, evaluation and the app (M6)."""
     if resize_mode == "pad":
         image = tf.image.resize_with_pad(image, image_size, image_size, method="bilinear")
     else:
         image = tf.image.resize(image, (image_size, image_size), method="bilinear")
     return tf.cast(tf.round(image), tf.uint8)
+
+
+def load_image(path, image_size, resize_mode="squash"):
+    """Read a JPEG from disk and resize it exactly as in training."""
+    image = tf.io.decode_jpeg(tf.io.read_file(path), channels=3)
+    return resize_image(image, image_size, resize_mode)
 
 
 def _split_frame(cfg, split):
