@@ -1,0 +1,8 @@
+,bleu4,bleu4,bleu1,bleu1,hallucination_rate,hallucination_rate,distinct_captions,distinct_captions,false_man,false_man,false_dog,false_dog,wrong_gender,wrong_gender
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+model,,,,,,,,,,,,,,
+Human reference,21.035,,63.711,,38.148,,1000.0,,2.7,,1.4,,5.0,
+Constant caption,4.942,,33.2,,84.633,,1.0,,0.0,,78.2,,0.0,
+Nearest neighbour,5.274,,40.429,,84.655,,653.0,,22.2,,19.9,,31.3,
+M4 simple deep,6.549,1.016,44.292,4.702,83.147,1.453,1.0,0.0,68.6,0.0,26.067,45.149,44.4,0.0
+Final model (C),20.67,0.761,62.089,1.1,48.944,1.427,890.0,24.269,10.633,2.155,2.4,0.361,16.367,1.818
