@@ -6,4 +6,5 @@ numpy==2.1.3
 pandas==2.3.3
 pyyaml==6.0.3
 huggingface_hub
+streamlit==1.68.0
 # gradio==6.33.0 is installed by Hugging Face Spaces (sdk_version in the Space's README)
