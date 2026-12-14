@@ -8,3 +8,6 @@ pyyaml==6.0.3
 huggingface_hub
 streamlit==1.68.0
 # gradio==6.33.0 is installed by Hugging Face Spaces (sdk_version in the Space's README)
+# clean.py (imported by predict.py for load_config) also needs these
+imagehash==4.3.2
+pillow
