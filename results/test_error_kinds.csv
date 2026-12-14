@@ -1,0 +1,6 @@
+"Error kind (of 1,000 photos)",M4 simple deep (test),Final C (validation),Final C (test)
+Same sentence as its most common caption,1000.00 ± 0.00,7.00 ± 1.00,8.33 ± 2.31
+"Says 'man', no human did",686.00 ± 0.00,109.00 ± 22.34,106.33 ± 21.55
+"Says 'dog', no human did",260.67 ± 451.49,14.33 ± 5.69,24.00 ± 3.61
+Gender word no human used,444.00 ± 0.00,151.33 ± 20.01,163.67 ± 18.18
+Misses the main subject,824.00 ± 83.23,539.67 ± 9.45,535.00 ± 10.44
