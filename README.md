@@ -159,3 +159,20 @@ To run locally, download the three `.keras` files into
 | Evaluate every model on test (only after the `m6-frozen` tag) | `python -m captioning.final_eval --split test` |
 
 The test split is locked in the code until the `m6-frozen` tag exists.
+
+### The app (microproduct)
+**Live app:** https://photo-describer-flickr8k.streamlit.app/
+
+Upload a photo (JPEG or PNG) and get a one-sentence description, shown on screen and read aloud
+with the browser's own voice. Captions with a confidence below 0.37 (chosen on the validation set)
+are marked "Unsure". The app calls the same prediction function as the test evaluation
+(`src/captioning/predict.py`) and downloads the final model (seed 44) from Hugging Face.
+Hosted free on Streamlit Community Cloud: about 1.9 seconds per caption.
+
+**Run it on your own computer** (from the repository folder):
+```
+pip install -r requirements.txt
+pip install -e .
+pip install streamlit huggingface_hub
+streamlit run app/streamlit_app.py
+```
