@@ -1,0 +1,9 @@
+# The project's own code, installed from GitHub at the frozen version (same predict.py as the evaluation)
+captioning @ git+https://github.com/Maneesha9712/Image-captioning.git@m6-frozen
+# Same versions as training on Kaggle
+tensorflow==2.20.0
+numpy==2.1.3
+pandas==2.3.3
+pyyaml==6.0.3
+huggingface_hub
+# gradio==6.33.0 is installed by Hugging Face Spaces (sdk_version in the Space's README)
