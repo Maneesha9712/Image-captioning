@@ -4,14 +4,17 @@ Built with Streamlit. It calls the same prediction function as the test evaluati
 (captioning.predict.Captioner): the uploaded file's bytes are passed on unchanged, so every
 photo is prepared exactly as in training. The final model (version C, seed 44) and the
 vocabulary are downloaded from https://huggingface.co/Maneesha9712/flickr8k-captioner.
-AI-assisted: drafted with Claude Opus 5.5 (Anthropic), with TA approval.
+AI-assisted: drafted with Claude Opus 5.5 (Anthropic).
 Run locally from the repository folder:  streamlit run app/streamlit_app.py
 """
 import tempfile
 import urllib.request
 from pathlib import Path
 
+import json
+
 import streamlit as st
+import streamlit.components.v1 as components
 from huggingface_hub import hf_hub_download
 
 from captioning.predict import BadImage, Captioner
@@ -49,6 +52,23 @@ def load_captioner():
                      checkpoint=hf_hub_download(MODEL_REPO, "final_c_seed44.keras"),
                      vocab_path=hf_hub_download(MODEL_REPO, "vocab.json"))
 
+def read_aloud(text):
+    """A large button that reads the caption aloud with the browser's own voice (Web Speech API).
+    It also tries to speak straight away; some browsers only allow speech after a click."""
+    safe = json.dumps(text).replace("</", "<\\/")
+    components.html(f"""
+        <button id="say" aria-label="Read the description aloud"
+                style="font-size:18px;padding:10px 20px;border-radius:8px;cursor:pointer">
+            🔊 Read aloud</button>
+        <script>
+            const text = {safe};
+            function say() {{
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+            }}
+            document.getElementById("say").onclick = say;
+            try {{ say(); }} catch (error) {{}}
+        </script>""", height=70)
 
 def describe(captioner, data, suffix):
     """Save the uploaded bytes unchanged, then caption them with predict.py."""
@@ -81,9 +101,12 @@ if upload is not None:
         if result["uncertain"]:
             st.warning(f"**Unsure:** {sentence}\n\nThe model is not confident about this photo, "
                        "so this description may be wrong. Please ask a sighted person to check.")
+            read_aloud(f"Unsure. {sentence} The model is not confident about this photo. "
+                       "Please ask a sighted person to check.")
         else:
             st.success(f"**{sentence}**")
-        st.caption(f"Confidence {result['confidence']:.2f} (below {captioner.threshold:.2f} is "
+            read_aloud(sentence)
+            st.caption(f"Confidence {result['confidence']:.2f} (below {captioner.threshold:.2f} is "
                    f"marked as unsure) · described in {result['seconds']:.1f} seconds")
 
 st.markdown(LIMITS)
